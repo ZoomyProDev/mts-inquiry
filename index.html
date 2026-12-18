@@ -222,7 +222,7 @@ const ITEMS=[
 {sv:10,type:'pair',tier:'Hard',kind:'Political post',a:"So @realDonaldTrump is flying down to the border for a photo op while federal workers still arent getting paid. Mexico was supposed to pay for this remember?? Not one dime of my taxes for that wall #NoBanNoWall",b:"Hey @realDonaldTrump When you go visit the border on Thursday, how about you walk on over to Mexico and ask them to pay for the wall?? Cuz we won't be... Not a damn dime... #NoHate #NoBanNoWall",ans:0,why:"A is AI, matched to a real January 2019 post (B) from the other side of the aisle. The same prompt wrote convincing posts for both sides."},
 {type:'clip',tier:'Easy',kind:'Video',title:"Emotional support kangaroo at the gate",url:"https://www.youtube.com/shorts/0qVHhcOyl8I",ans:1,why:"AI. It came from an Instagram account that posts AI videos. Reposted without a label, it fooled thousands of people. Lead Stories fact-checked it."},
 {type:'clip',tier:'Easy',kind:'Video',title:"Coyotes find a trampoline",url:"https://www.youtube.com/shorts/Bh4UW7V6tr4",ans:0,why:"Real. Home security footage from the homeowner, also licensed by the viral-video agency Storyful. Real trampoline clips like this inspired the AI copycats."},
-{sv:19,type:'clip',tier:'Medium',kind:'Video',title:"Bunnies on the trampoline cam",url:"https://www.youtube.com/shorts/DH8uxlTpIrM",ans:1,why:"AI. YouTube labels this upload as AI. The famous version passed 200 million views on TikTok before fact-checkers spotted a bunny that vanishes mid-clip."},
+{sv:19,type:'clip',tier:'Medium',kind:'Video',title:"Bunnies on the trampoline cam",url:"https://www.youtube.com/shorts/DH8uxlTpIrM",ans:1,why:"AI. YouTube labels this upload as AI. The famous version passed 200 million views on TikTok."},
 {type:'clip',tier:'Medium',kind:'Video',title:"Toddler runs to her soldier dad",url:"https://www.youtube.com/shorts/l9_a_BFxKEc",ans:1,why:"AI. YouTube labels this upload as AI. A nearly identical viral clip was rated 99.7% likely AI; fact-checkers spotted a hand that keeps changing shape."},
 {type:'clip',tier:'Medium',kind:'Video',title:"Little girl sees her military dad again",url:"https://www.youtube.com/shorts/36AGLHqrYek",ans:0,why:"Real. Uploaded in July 2023, before AI could make realistic video with sound. Google's Veo 3 arrived in May 2025."},
 {sv:15,type:'clip',tier:'Hard',kind:'Video',title:"Soldiers kneel on the runway",url:"https://www.youtube.com/shorts/F3in4ruq8XU",ans:1,why:"AI. The original TikTok was marked 'Creator labeled as AI-generated'; reposts dropped the label. A detection tool rated it 91.6% likely AI. It's built to stir patriotic and religious feeling."},
@@ -262,7 +262,7 @@ const LV=[
  {name:'The Feed',sub:'Easy gates · where it all starts',items:[0,1,2],song:'l0',R:30,spawn:[0,0,24]},
  {name:'The Archive',sub:'Medium gates · older than ChatGPT',items:[3,4,5],song:'l1',R:30,spawn:[0,0,24]},
  {name:'The Echo Chamber',sub:'Hard gates · everything agrees with you',items:[6,7,8],song:'l2',R:23,spawn:[0,0,16]},
- {name:'The Theater',sub:'Video gates · real or AI?',items:[9,10,11,12,13,14,15,16],song:'l3',R:18.5,spawn:[0,0,16]},
+ {name:'The Theater',sub:'Video gates · real or AI?',items:[9,10,11,13,14,16],song:'l3',R:18.5,spawn:[0,0,16]},
  {name:'Origin Server',sub:'The final climb',items:[],song:'l4',R:13,spawn:[0,0,10]},
  {name:'Results Vault',sub:'Bonus · the real survey results',items:[],song:'l5',R:34,spawn:[0,0,30]},
  {name:'Course Connections',sub:'Bonus · the results and the course readings',items:[],song:'l5',R:14.5,spawn:[0,0,9]}
@@ -641,7 +641,7 @@ const BUILD=[
  const st=document.createElement('canvas');st.width=96;st.height=60;const sx=st.getContext('2d'),stT=new THREE.CanvasTexture(st);stT.magFilter=THREE.NearestFilter;let stA=0;
  L.anims.push((dt)=>{stA-=dt;if(stA>0)return;stA=.07;const im=sx.createImageData(96,60);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*200;im.data[i]=v*.9;im.data[i+1]=v*.85;im.data[i+2]=v;im.data[i+3]=255}sx.putImageData(im,0,0);const yb=(performance.now()/20)%60;sx.fillStyle='rgba(255,255,255,.12)';sx.fillRect(0,yb,96,6);stT.needsUpdate=true});
  L.screens={};
- L.items.forEach((id,k)=>{const a=Math.PI/8+k*Math.PI/4,r=19.3,x=Math.sin(a)*r,z=Math.cos(a)*r,g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=a+Math.PI;S.add(g);
+ L.items.forEach((id,k)=>{const a=Math.PI/6+k*Math.PI/3,r=19.3,x=Math.sin(a)*r,z=Math.cos(a)*r,g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=a+Math.PI;S.add(g);
   mk(new THREE.BoxGeometry(5,3.2,.3),M(0xffd27a,0xffb000,.2),0,3.6,0,g);const mat=B(0xffffff,{map:stT});const sc=new THREE.Mesh(new THREE.PlaneGeometry(4.5,2.7),mat);sc.position.set(0,3.6,.17);g.add(sc);
   const lb=label((k+1)+' · '+ITEMS[id].title,'#ffd27a',.42);lb.position.set(0,5.7,.3);g.add(lb);L.screens[id]={mat,sc,g,stT};L.lamps.push({x:x*.92,y:3.6,z:z*.92,c:0xfff2c0,r:7,i:.5,glow:false});
   const ax=Math.sin(a)*15.5,az=Math.cos(a)*15.5;L.acts.push({x:ax,z:az,y:0,r:2.6,fx:x,fy:3.6,fz:z,txt:'Watch screen '+(k+1),fn:()=>openItem(id)});
@@ -653,8 +653,8 @@ const BUILD=[
  for(let row=0;row<2;row++){const rr2=8+row*2.2;for(let s=0;s<28;s++){const a=s/28*6.283;if(Math.abs(Math.sin(a*2))<.18)continue;const x=Math.sin(a)*rr2,z=Math.cos(a)*rr2,g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=a+Math.PI;S.add(g);
   mk(new THREE.BoxGeometry(.9,.5,.8),M(0x8f2440),0,.35,0,g);mk(new THREE.BoxGeometry(.9,.9,.2),M(0x8f2440),0,.8,-.35,g);L.cols.push({x,z,r:.5,h:1.2})}}
  addPortal(0,-4,0xffd27a);
- addNPC('router3',-2.5,0,13,{c:0x5ff2d6,label:'ROUTER'});addNPC('feed',3,0,12.5,{c:0xff9e7a});addNPC('checker',-13,0,0,{c:0x8fe3d0,bot:false,bg:'#2f2b5e',label:'FACT CHECKER'});addNPC('lab',13,0,0,{c:0xffd27a,label:'SURVEY LAB'});
- L.anims.push((dt,t)=>{if(Math.random()<dt*20){const k=L.items[Math.floor(Math.random()*8)],sc=L.screens[k];const wp=new V3();sc.sc.getWorldPosition(wp);L.fx.emit(wp.x*.7,5+Math.random()*2,wp.z*.7,1,0xfff2c0,{s:.3,up:.2,g:0,life:2.5})}});
+ addNPC('router3',-2.5,0,13,{c:0x5ff2d6,label:'ROUTER'});addNPC('feed',3,0,12.5,{c:0xff9e7a});addNPC('checker',-11.26,0,6.5,{c:0x8fe3d0,bot:false,bg:'#2f2b5e',label:'FACT CHECKER'});addNPC('lab',11.26,0,6.5,{c:0xffd27a,label:'SURVEY LAB'});
+ L.anims.push((dt,t)=>{if(Math.random()<dt*20){const k=L.items[Math.floor(Math.random()*L.items.length)],sc=L.screens[k];const wp=new V3();sc.sc.getWorldPosition(wp);L.fx.emit(wp.x*.7,5+Math.random()*2,wp.z*.7,1,0xfff2c0,{s:.3,up:.2,g:0,life:2.5})}});
  L.mote=0xffe3a0},
 ()=>{ // 4 Origin Server
  baseScene({sky:['#0b0a24','#2b2a6b','#c9709a','#ffb88a','#ffe3a0'],fog:0xc98aa0,fn:40,ff:120,dir:[.25,.32,-.91]});island(13,0x2e5d6b,0x5a4f8f,0x6b5b95,'metal');L.lamps.push({x:0,y:13.5,z:0,c:0x5ff2d6,r:18,i:1});farIslands(10,0x2e5d6b,0x5a4f8f,55);
@@ -878,7 +878,7 @@ function showResult(j){const q=ITEMS[cur],ok=j===q.ans,set=q.type==='clip'?ycard
 pcards.forEach(c=>c.addEventListener('click',()=>pick(+c.dataset.i)));ycards.forEach(c=>c.addEventListener('click',()=>pick(+c.dataset.i)));
 function closeItem(){$('#gm').classList.add('hide');cur=-1;state='play';SFX.ui();if(L.items.every(id=>SAVE.res[id]))openPortal(true)}
 $('#gn').addEventListener('click',closeItem);$('#gx').addEventListener('click',closeItem);
-function hud(){if(!L)return;const done=L.items.filter(i=>SAVE.res[i]).length,all=Object.values(SAVE.res),ok=all.filter(r=>r.ok).length;
+function hud(){if(!L)return;const done=L.items.filter(i=>SAVE.res[i]).length,all=LV.flatMap(l=>l.items).filter(i=>SAVE.res[i]).map(i=>SAVE.res[i]),ok=all.filter(r=>r.ok).length;
  $('#lvchip').textContent=`${L.i+1} · ${LV[L.i].name}`;$('#score').textContent=L.items.length?`Gates ${done}/${L.items.length} · Caught ${ok} of ${all.length}`:`Caught ${ok} of ${all.length}`}
 
 /* ================= FLOW ================= */
@@ -891,7 +891,7 @@ function startLevel(i,flash){audioInit();if(flash){$('#fx').className='';void $(
 function toMenu(){state='menu';dlg.classList.add('hide');dq=null;['#hud','#keys','#touch','#pause','#end','#gm','#prompt','#card'].forEach(s=>$(s).classList.add('hide'));$('#menu').classList.remove('hide');startSong('menu');updatePlayLabel()}
 function pauseGame(){state='pause';$('#pause').classList.remove('hide');SFX.ui()}
 function resume(){state='play';$('#pause').classList.add('hide');SFX.ui()}
-function showEnd(){state='end';SFX.win();SAVE.reached=Math.max(SAVE.reached,5);persist();const all=Object.values(SAVE.res),ok=all.filter(r=>r.ok).length;
+function showEnd(){state='end';SFX.win();SAVE.reached=Math.max(SAVE.reached,5);persist();const all=LV.flatMap(l=>l.items).filter(i=>SAVE.res[i]).map(i=>SAVE.res[i]),ok=all.filter(r=>r.ok).length;
  $('#et').textContent=`You crossed the feed and caught the AI ${ok} time${ok===1?'':'s'} out of ${all.length}. The hardest gates used AI that copied real people's typos, slang and politics. If some fooled you, you're in good company.`;
  const tb=$('#etab');tb.innerHTML='';LV.forEach((lv,i)=>{if(!lv.items.length)return;const d=lv.items.filter(id=>SAVE.res[id]&&SAVE.res[id].ok).length,a=lv.items.filter(id=>SAVE.res[id]).length;const el=document.createElement('div');el.className='lv';const b=document.createElement('b');b.textContent=lv.name;el.append(b,document.createTextNode(`Caught ${d} of ${a} checked`));tb.appendChild(el)});
  $('#end').classList.remove('hide');$('#hud').classList.add('hide');$('#keys').classList.add('hide');$('#touch').classList.add('hide')}
